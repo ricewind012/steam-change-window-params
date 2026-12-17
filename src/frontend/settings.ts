@@ -1,4 +1,4 @@
-import { findModuleByExport, pluginConfig } from "millennium";
+import { pluginConfig } from "millennium";
 
 import { PLUGIN_NAME } from "@/consts";
 import {
@@ -40,9 +40,21 @@ const SEPARATOR = "-";
 // biome-ignore lint/suspicious/noExplicitAny: Intentional
 export const mapParamEnums: WindowParamMap_t<any> = {
 	browserType: EBrowserType,
-	vrOverlayKey: Object.values(
-		findModuleByExport((m) => m === "valve.steam.gamepadui.main"),
-	) as string[],
+	vrOverlayKey: [
+		"valve.steam.gamepadui.main",
+		"valve.steam.gamepadui.appoverlay",
+		"valve.steam.gamepadui.mainmenu",
+		"valve.steam.gamepadui.loginqrcode",
+		"valve.steam.gamepadui.barpopup",
+		"valve.steam.gamepadui.bar",
+		"valve.steam.gamepadui.tooltip",
+		"valve.steam.gamepadui.keyboard",
+		"valve.steam.gamepadui.notifications",
+		"valve.steam.gamepadui.volumelevel",
+		"valve.steam.gamepadui.frame.menu",
+		"valve.steam.gamepadui.vrcontrollers",
+		"valve.steam.gamepadui.floatingfooter",
+	],
 };
 
 // biome-ignore lint/suspicious/noExplicitAny: Intentional
